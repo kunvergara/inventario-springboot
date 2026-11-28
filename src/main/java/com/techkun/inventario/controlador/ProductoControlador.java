@@ -44,13 +44,12 @@ public class ProductoControlador {
         return "redirect:/productos";
     }
 
-    // Eliminar un producto.
-    @GetMapping("/eliminar/{id}")
+   // Eliminar un producto.
+    @PostMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Integer id) {
         servicio.eliminar(id);
         return "redirect:/productos";
     }
-
     // Mostrar el formulario para editar un producto.
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable Integer id, Model model) {
