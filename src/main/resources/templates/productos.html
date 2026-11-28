@@ -34,7 +34,13 @@
                 <td th:text="${producto.cantidad}"></td>
                 <td>
                     <a th:href="@{/productos/editar/{id}(id=${producto.id})}">Editar</a>
-                    <a th:href="@{/productos/eliminar/{id}(id=${producto.id})}"
+                    <form th:action="@{/productos/eliminar/{id}(id=${producto.id})}"
+      method="post" style="display:inline;">
+    <button type="submit"
+            onclick="return confirm('¿Desea eliminar este producto?')">
+        Eliminar
+    </button>
+</form>
                        onclick="return confirm('¿Desea eliminar este producto?')">
                         Eliminar
                     </a>
